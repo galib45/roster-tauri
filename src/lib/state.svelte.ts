@@ -5,8 +5,11 @@ import { createContext } from "svelte";
 export class AppState {
   loading = $state(false);
   error = $state<string | null>(null);
+  isDirty = $state(false);
+  closeDialogOpen = $state(false);
 
   project = $state<Project | null>(null);
+  organizations = $derived(this.project?.organizations ?? []);
   hasOrganization = $derived((this.project?.organizations?.length ?? 0) > 0);
   selectedOrganizationId = $state<string | null>(null);
   selectedOrganization = $derived(
@@ -25,9 +28,7 @@ export class AppState {
       const loadedProject = await commands.loadProject();
       this.project = loadedProject;
 
-      if (!this.selectedOrganization) {
-        this.selectedOrganizationId = loadedProject.organizations?.[0]?.id ?? null;
-      }
+      this.selectedOrganizationId = loadedProject.organizations?.[0]?.id ?? null;
     } catch (e) {
       this.error = String(e);
     } finally {
@@ -35,8 +36,11 @@ export class AppState {
     }
   }
 
-  get organizations() {
-    return this.project?.organizations ?? [];
+  async save() {
+    if (this.project) {
+      this.isDirty = false;
+      await commands.saveProject(this.project);
+    }
   }
 
   selectOrganization(id: string) {

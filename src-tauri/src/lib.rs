@@ -1,7 +1,7 @@
 // Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
 use tauri_specta::collect_commands;
 
-use crate::commands::{greet, load_project};
+use crate::commands::{greet, load_project, save_project};
 use crate::models::{Employee, Organization, Position, Project, Roster, RosterTemplate, Shift};
 mod commands;
 mod models;
@@ -16,7 +16,7 @@ pub fn run() {
         .typ::<Shift>()
         .typ::<RosterTemplate>()
         .typ::<Roster>()
-        .commands(collect_commands![greet, load_project]);
+        .commands(collect_commands![greet, load_project, save_project]);
 
     #[cfg(debug_assertions)]
     builder

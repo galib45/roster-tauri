@@ -6,11 +6,41 @@
 
   import { AppState, setAppState } from "$lib/state.svelte";
   import { onMount } from 'svelte';
-    import { Button } from '$lib/components/ui/button';
+  import { Button } from '$lib/components/ui/button';
+  import { getCurrentWindow } from '@tauri-apps/api/window';
+    import DialogConfirmExit from '$lib/components/dialog-confirm-exit.svelte';
 
   let appState = new AppState;
   setAppState(appState);
-  onMount(() => appState.load());
+  onMount(() => {
+     appState.load();
+
+     let unlisten: (() => void) | undefined
+     let disposed = false;
+
+     getCurrentWindow().onCloseRequested(event => {
+       console.log(event, appState.isDirty);
+       if (appState.isDirty) {
+        event.preventDefault();
+        appState.closeDialogOpen = true;
+      }
+    }).then(fn => {
+      if (disposed) fn();
+      else unlisten = fn;
+    });
+
+     return () => {
+       disposed = true;
+       unlisten?.();
+     }
+  });
+
+  function onSaveClick() {
+    appState.save().then(() => {
+      appState.closeDialogOpen = false;
+      getCurrentWindow().destroy();
+    });
+  }
 
   const { children } = $props();
 </script>
@@ -32,3 +62,4 @@
     {/if}
  </main>
 </Sidebar.Provider>
+<DialogConfirmExit bind:open={appState.closeDialogOpen} onSaveClick={onSaveClick} />

@@ -6,6 +6,7 @@ import { invoke as __TAURI_INVOKE } from "@tauri-apps/api/core";
 export const commands = {
 	greet: (name: string) => __TAURI_INVOKE<string>("greet", { name }),
 	loadProject: () => __TAURI_INVOKE<Project>("load_project"),
+	saveProject: (project: Project) => __TAURI_INVOKE<null>("save_project", { project }),
 };
 
 /* Types */

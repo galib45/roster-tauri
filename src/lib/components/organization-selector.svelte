@@ -38,11 +38,11 @@
       {/each}
     </DropdownMenu.Group>
 
-    <DropdownMenu.Separator />
+    <!-- <DropdownMenu.Separator />
 
     <DropdownMenu.Item onclick={() => goto("/organizations/new")}>
       <Plus class="size-4" />
       Add organization
-    </DropdownMenu.Item>
+    </DropdownMenu.Item> -->
   </DropdownMenu.Content>
 </DropdownMenu.Root>

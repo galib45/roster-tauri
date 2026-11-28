@@ -30,12 +30,25 @@ pub fn greet(name: &str) -> String {
 #[tauri::command]
 #[specta::specta]
 pub async fn load_project(app: tauri::AppHandle) -> Result<Project, String> {
+    println!("LOADING PROJECT ...");
     let data_file_path =
         ensure_data_file(&app).map_err(|e| format!("Couldn't ensure data_file {e}"))?;
-    dbg!(&data_file_path);
     let content = fs::read_to_string(data_file_path)
         .map_err(|e| format!("Failed to read project file: {}", e))?;
     let project = serde_json::from_str(&content)
         .map_err(|e| format!("Failed to parse project file: {}", e))?;
     Ok(project)
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn save_project(app: tauri::AppHandle, project: Project) -> Result<(), String> {
+    println!("SAVING PROJECT ...");
+    let data_file_path =
+        ensure_data_file(&app).map_err(|e| format!("Couldn't ensure data_file {e}"))?;
+    let json = serde_json::to_string_pretty(&project)
+        .map_err(|e| format!("Couldn't serialize project: {e}"))?;
+
+    fs::write(&data_file_path, json).map_err(|e| format!("Couldn't save project: {e}"))?;
+    Ok(())
 }

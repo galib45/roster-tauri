@@ -1,5 +1,5 @@
 import type { Organization } from "$lib/bindings";
-import { tableFeatures, type ColumnDef } from "@tanstack/svelte-table";
+import { renderComponent, tableFeatures, type ColumnDef } from "@tanstack/svelte-table";
 
 export const features = tableFeatures({})
 export const columns: ColumnDef<typeof features, Organization>[] = [
