@@ -11,7 +11,7 @@
 		<Dialog.Header>
 			<Dialog.Title>Confirm Deletion</Dialog.Title>
 			<Dialog.Description>
-				Delete the {itemType} "{itemName()}" ?
+				Delete the {itemType} "{itemName}" ?
 			</Dialog.Description>
 		</Dialog.Header>
 

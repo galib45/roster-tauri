@@ -42,13 +42,18 @@
     });
   }
 
+  function onDiscardClick() {
+    appState.closeDialogOpen = false;
+    getCurrentWindow().destroy();
+  }
+
   const { children } = $props();
 </script>
 
 <ModeWatcher />
 <Sidebar.Provider>
  <AppSidebar />
- <main class="flex min-h-screen w-full bg-background py-4">
+ <main class="flex min-h-screen min-w-0 flex-1 flex-col overflow-x-hidden bg-background py-4">
     <!-- <Sidebar.Trigger class="fixed left-(--sidebar-width) top-0 z-50 rounded-r-md border border-l-0 bg-background/90 shadow-md backdrop-blur-md" /> -->
     {#if appState.loading}
         <p>Loading project...</p>
@@ -62,4 +67,4 @@
     {/if}
  </main>
 </Sidebar.Provider>
-<DialogConfirmExit bind:open={appState.closeDialogOpen} onSaveClick={onSaveClick} />
+<DialogConfirmExit bind:open={appState.closeDialogOpen} onSaveClick={onSaveClick} onDiscardClick={onDiscardClick} />

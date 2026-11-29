@@ -41,6 +41,8 @@ pub struct Shift {
     pub name: String,
     pub start: NaiveTime,
     pub end: NaiveTime,
+    // duration in hours
+    pub duration: f32,
     // TODO
     // staffing_requirements
     // weekdays

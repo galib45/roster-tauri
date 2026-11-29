@@ -50,7 +50,9 @@
     function getEmployeeName(id: string): string { return getEmployee(id)?.name ?? "" }
 
     function handleConfirmDelete() {
+      if (!deletingEmployeeId) return;
       deleteEmployee(deletingEmployeeId ?? "");
+      deletingEmployeeId = null;
       deleteDialogOpen = false;
     }
 
@@ -96,7 +98,7 @@
     <DialogConfirmDelete
         bind:open={deleteDialogOpen}
         itemType="Employee"
-        itemName={() => getEmployeeName(deletingEmployeeId ?? "")}
+        itemName={getEmployeeName(deletingEmployeeId ?? "")}
         onConfirm={handleConfirmDelete}
     />
 </div>

@@ -1,4 +1,4 @@
-import type { Employee, Organization, Position } from "./bindings";
+import type { Employee, Organization, Position, Shift } from "./bindings";
 
 export function newOrganization(name: string): Organization {
   return {
@@ -24,5 +24,32 @@ export function newEmployee(name: string, position_id: string): Employee {
     id: crypto.randomUUID(),
     name,
     position_id
+  }
+};
+
+function getDuration(start: string, end: string): number {
+  {
+    if (!start || !end) return 0;
+
+    const toMinutes = (time: string) => {
+      const [hours, minutes] = time.split(":").map(Number);
+        return hours * 60 + minutes;
+    };
+
+    let diff = toMinutes(end) - toMinutes(start);
+
+    // Handle overnight shifts
+    if (diff < 0) diff += 1440;
+    return diff / 60;
+  }
+}
+
+export function newShift(name: string, start: string, end: string): Shift {
+  return {
+    id: crypto.randomUUID(),
+    name,
+    start,
+    end,
+    duration: getDuration(start, end)
   }
 };

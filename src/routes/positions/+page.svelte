@@ -96,7 +96,7 @@
     <DialogConfirmDelete
         bind:open={deleteDialogOpen}
         itemType="Position"
-        itemName={() => getPositionName(deletingPositionId ?? "")}
+        itemName={getPositionName(deletingPositionId ?? "")}
         onConfirm={handleConfirmDelete}
     />
 </div>

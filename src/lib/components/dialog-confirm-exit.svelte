@@ -2,7 +2,7 @@
 	import * as Dialog from "$lib/components/ui/dialog/index.js";
 	import { Button, buttonVariants } from "$lib/components/ui/button/index.js";
 
-	let { open = $bindable(false), onSaveClick } = $props();
+	let { open = $bindable(false), onSaveClick, onDiscardClick } = $props();
 </script>
 
 <Dialog.Root bind:open>
@@ -18,6 +18,7 @@
 			<Dialog.Close type="button" class={buttonVariants({ variant: "outline" })}>
 				Cancel
 			</Dialog.Close>
+			<Button variant="destructive" onclick={onDiscardClick}>Discard</Button>
 			<Button onclick={onSaveClick}>Save changes</Button>
 		</Dialog.Footer>
 	</Dialog.Content>

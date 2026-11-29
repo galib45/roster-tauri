@@ -56,4 +56,5 @@ export type Shift = {
 	name: string,
 	start: string,
 	end: string,
+	duration: number | null,
 };

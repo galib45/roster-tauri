@@ -47,7 +47,9 @@
 
     function deleteOrgnization(id: string) {
       if (appState.project) appState.project.organizations = appState.organizations.filter(org => org.id !== id);
-      if (appState.selectedOrganizationId === id) appState.selectedOrganizationId = appState.organizations?.[0].id;
+      if (appState.selectedOrganizationId === id) {
+        appState.selectedOrganizationId = appState.hasOrganization ? appState.organizations?.[0].id : null;
+      }
       appState.isDirty = true;
     }
 
@@ -58,7 +60,9 @@
     function getOrganizationName(id: string): string { return getOrganization(id)?.name ?? "" }
 
     function handleConfirmDelete() {
-      deleteOrgnization(deletingOrganizationId ?? "");
+      if (!deletingOrganizationId) return;
+      deleteOrgnization(deletingOrganizationId);
+      deletingOrganizationId = null;
       deleteDialogOpen = false;
     }
 
@@ -110,7 +114,7 @@
     <DialogConfirmDelete
         bind:open={deleteDialogOpen}
         itemType="Organization"
-        itemName={() => getOrganizationName(deletingOrganizationId ?? "")}
+        itemName={getOrganizationName(deletingOrganizationId ?? "")}
         onConfirm={handleConfirmDelete}
     />
 </div>

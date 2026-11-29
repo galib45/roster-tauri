@@ -6,13 +6,16 @@
      LayoutDashboardIcon, BriefcaseBusinessIcon,
      UsersIcon, ClockIcon, CalendarRangeIcon,
      CalendarCheckIcon, ChartNoAxesCombinedIcon,
-     SettingsIcon
+     SettingsIcon,
+     SaveIcon,
    } from "@lucide/svelte";
 
    import { useSidebar } from "$lib/components/ui/sidebar/index.js";
 
     import SidebarButtonWithLink from "./sidebar-button-with-link.svelte";
     import { getAppState } from "$lib/state.svelte";
+    import { Badge } from "./ui/badge";
+    import Button from "./ui/button/button.svelte";
 
     const sidebar = useSidebar();
     const appState = getAppState();
@@ -85,12 +88,19 @@
 
    <!-- Bottom navigation -->
    <Sidebar.Footer>
-
-     <Sidebar.Menu>
-       <Sidebar.MenuItem>
-           <SidebarButtonWithLink item={settingsNavItem} />
-       </Sidebar.MenuItem>
-     </Sidebar.Menu>
+    {#if appState.isDirty}
+        <Badge variant="destructive">Unsaved changes</Badge>
+        <Sidebar.Menu>
+            <Sidebar.MenuItem>
+                <Sidebar.MenuButton onclick={() => appState.save()}><SaveIcon /> Save Changes</Sidebar.MenuButton>
+            </Sidebar.MenuItem>
+        </Sidebar.Menu>
+    {/if}
+    <Sidebar.Menu>
+        <Sidebar.MenuItem>
+            <SidebarButtonWithLink item={settingsNavItem} />
+        </Sidebar.MenuItem>
+    </Sidebar.Menu>
    </Sidebar.Footer>
 
    <Sidebar.Rail />

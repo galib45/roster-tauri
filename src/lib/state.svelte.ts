@@ -38,8 +38,8 @@ export class AppState {
 
   async save() {
     if (this.project) {
-      this.isDirty = false;
       await commands.saveProject(this.project);
+      this.isDirty = false;
     }
   }
 
