@@ -25,12 +25,14 @@
         const next = value.includes(option)
             ? value.filter((v) => v !== option)
             : [...value, option];
-
+        value = next;
         onchange?.(next);
     }
 
     function removeOption(option: string) {
-        onchange?.(value.filter((v) => v !== option));
+        const next = value.filter((v) => v !== option);
+        value = next;
+        onchange?.(next);
     }
 </script>
 

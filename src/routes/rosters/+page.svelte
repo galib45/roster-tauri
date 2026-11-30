@@ -11,73 +11,11 @@
     import DialogAddRoster from "./dialog-add-roster.svelte";
     import { newRoster } from "$lib/factory";
     import RowActions from "$lib/components/row-actions.svelte";
+    import type { Roster } from "$lib/bindings";
+    import DialogConfirmDelete from "$lib/components/dialog-confirm-delete.svelte";
+    import { goto } from "$app/navigation";
 
-    let dateRange = $state<DateRange | undefined>({start: new CalendarDate(2026, 12, 1), end: new CalendarDate(2026, 12, 5)})
-    let dates = $derived.by(generateDates);
     let appState = getAppState();
-    let shifts = $derived(appState.selectedOrganization ? appState.selectedOrganization?.shifts ?? [] : [])
-    let employees = $derived(appState.selectedOrganization ? appState.selectedOrganization?.employees ?? [] : [])
-    const employeeOptions = $derived(employees.map((employee) => ({
-        label: employee.name,
-        value: employee.id,
-    })));
-    const employeeHourSummary = $derived(
-        employees.map((employee) => {
-            let totalHours = 0;
-            let shiftCounts: Record<string, number> = {};
-
-            for (const date of dates) {
-                for (const shift of shifts) {
-                    const assignedEmployees = getAssignment(
-                        date.toString(),
-                        shift.id
-                    );
-
-                    if (assignedEmployees.includes(employee.id)) {
-                        totalHours += shift.duration ?? 0;
-                        shiftCounts[shift.id] =
-                            (shiftCounts[shift.id] ?? 0) + 1;
-                    }
-                }
-            }
-
-            return {
-                id: employee.id,
-                name: employee.name,
-                totalHours,
-                shiftCounts,
-            };
-        })
-    );
-
-    let assignments = $state<Record<string, Record<string, string[]>>>({});
-    function getAssignment(date: string, shiftId: string): string[] {
-        return assignments[date]?.[shiftId] ?? [];
-    }
-
-    function setAssignment(
-        date: string,
-        shiftId: string,
-        employeeIds: string[]
-    ) {
-        assignments[date] ??= {};
-        assignments[date][shiftId] = employeeIds;
-    }
-
-    function generateDates() {
-      if (!dateRange) return [];
-      if (!dateRange.start || !dateRange.end) return [];
-
-      let dates: CalendarDate[] = [];
-      let current = dateRange.start;
-
-      while(current.compare(dateRange.end) <= 0) {
-        dates.push(toCalendarDate(current));
-        current = current.add({days: 1});
-      }
-      return dates;
-    }
-
     let addDialogOpen = $state(false);
     function addRoster(name: string, position_id: string, start: string, end: string) {
       let roster = newRoster(name, position_id, start, end);
@@ -85,6 +23,41 @@
         appState.selectedOrganization.rosters.push(roster);
       }
       appState.isDirty = true;
+    }
+
+    let deleteDialogOpen = $state(false);
+
+    let editingRosterId = $state<string | null>(null);
+    let deletingRosterId = $state<string | null>(null);
+
+    function handleEdit(id: string) {
+      editingRosterId = id;
+      goto(`/rosters/${editingRosterId}`)
+    }
+
+    function handleDelete(id: string) {
+      deletingRosterId = id;
+      deleteDialogOpen = true;
+    }
+
+    function deleteRoster(id: string) {
+      if (appState.selectedOrganization)
+        appState.selectedOrganization.rosters = appState.selectedOrganization.rosters.filter(roster => roster.id !== id);
+      appState.isDirty = true;
+    }
+
+    function getRoster(id: string): Roster | undefined {
+      if (!appState.selectedOrganization) return;
+      return appState.selectedOrganization.rosters.find(roster => roster.id === id);
+    }
+
+    function getRosterName(id: string): string { return getRoster(id)?.name ?? "" }
+
+    function handleConfirmDelete() {
+      if (!deletingRosterId) return;
+      deleteRoster(deletingRosterId ?? "");
+      deletingRosterId = null;
+      deleteDialogOpen = false;
     }
 </script>
 <div class="w-full min-w-0 px-4 space-y-4">
@@ -107,11 +80,11 @@
                         <div class="font-medium">{roster.name}</div>
                     </div>
 
-                    <!-- <RowActions
-                        id={employee.id}
+                    <RowActions
+                        id={roster.id}
                         onEdit={handleEdit}
                         onDelete={handleDelete}
-                    /> -->
+                    />
                 </div>
             {:else}
                 <div class="text-sm text-muted-foreground">
@@ -124,3 +97,9 @@
     {/if}
 </div>
 <DialogAddRoster bind:open={addDialogOpen} onAdd={addRoster}/>
+<DialogConfirmDelete
+    bind:open={deleteDialogOpen}
+    itemType="Roster"
+    itemName={getRosterName(deletingRosterId ?? "")}
+    onConfirm={handleConfirmDelete}
+/>

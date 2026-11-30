@@ -55,7 +55,7 @@
 <ModeWatcher />
 <Sidebar.Provider>
  <AppSidebar />
- <main class="flex min-h-screen min-w-0 flex-1 flex-col overflow-x-hidden bg-background py-4">
+ <main class="flex h-svh min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-background py-4">
     <!-- <Sidebar.Trigger class="fixed left-(--sidebar-width) top-0 z-50 rounded-r-md border border-l-0 bg-background/90 shadow-md backdrop-blur-md" /> -->
     {#if appState.loading}
         <p>Loading project...</p>
@@ -65,7 +65,9 @@
             <Button onclick={appState.load}>Retry</Button>
         </div>
     {:else}
-        {@render children?.()}
+        <div class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+            {@render children?.()}
+        </div>
     {/if}
  </main>
 </Sidebar.Provider>

@@ -1,5 +1,5 @@
 
-import { commands, type Project } from "$lib/bindings";
+import { commands, type Assignment, type Project } from "$lib/bindings";
 import { createContext } from "svelte";
 
 export class AppState {
@@ -56,6 +56,25 @@ export class AppState {
     if (this.project?.organizations?.some(org => org.id === id)) {
       this.selectedOrganizationId = id;
     }
+  }
+
+  setAssignment(rosterId: string, date: string, shift_id: string, employee_ids: string[]) {
+    if (!this.selectedOrganization) return;
+    let roster = this.selectedOrganization.rosters.find(roster => roster.id === rosterId);
+    if (!roster) return;
+
+    const existing = roster.assignments.find(a => a.date === date && a.shift_id === shift_id);
+    if (existing) {
+      if (employee_ids.length === 0) {
+        roster.assignments = roster.assignments.filter(a => a !== existing);
+      } else {
+        existing.employee_ids = employee_ids;
+      }
+    } else if (employee_ids.length > 0) {
+      roster.assignments.push({ date, shift_id, employee_ids });
+    }
+
+    this.isDirty = true;
   }
 }
 
