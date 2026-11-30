@@ -44,7 +44,8 @@
     }
 
     function getEmployee(id: string): Employee | undefined {
-      return appState.selectedOrganization?.employees.find(emp => emp.id === id);
+      if (!appState.selectedOrganization) return;
+      return appState.selectedOrganization.employees.find(emp => emp.id === id);
     }
 
     function getEmployeeName(id: string): string { return getEmployee(id)?.name ?? "" }
@@ -70,9 +71,9 @@
             </Button>
         </div>
     </div>
-    {#if appState.selectedOrganization?.employees.length !== 0}
+    {#if appState.selectedOrganization && appState.selectedOrganization.employees.length !== 0}
         <div class="space-y-2">
-            {#each appState.selectedOrganization?.employees as employee (employee.id)}
+            {#each appState.selectedOrganization.employees as employee (employee.id)}
                 <div class="flex items-center justify-between rounded-md border p-3">
                     <div>
                         <div class="font-medium">{employee.name}</div>

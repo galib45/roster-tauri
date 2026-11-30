@@ -4,6 +4,7 @@ import { createContext } from "svelte";
 
 export class AppState {
   loading = $state(false);
+  saving = $state(false);
   error = $state<string | null>(null);
   isDirty = $state(false);
   closeDialogOpen = $state(false);
@@ -38,8 +39,14 @@ export class AppState {
 
   async save() {
     if (this.project) {
-      await commands.saveProject(this.project);
-      this.isDirty = false;
+      try {
+        await commands.saveProject(this.project);
+        this.isDirty = false;
+      } catch (e) {
+        this.error = String(e);
+      } finally {
+        this.saving = false;
+      }
     }
   }
 

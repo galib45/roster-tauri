@@ -71,6 +71,7 @@
  </Sidebar.Header>
  <Sidebar.Content>
      <!-- Workspace navigation -->
+     {#if appState.hasOrganization && appState.selectedOrganization}
      <Sidebar.Group>
        <Sidebar.GroupLabel>WORKSPACE</Sidebar.GroupLabel>
 
@@ -84,6 +85,7 @@
          </Sidebar.Menu>
        </Sidebar.GroupContent>
      </Sidebar.Group>
+     {/if}
    </Sidebar.Content>
 
    <!-- Bottom navigation -->

@@ -11,7 +11,11 @@
     let { open = $bindable(false), onAdd } = $props();
     let appState = getAppState();
     let employeeName = $state("");
-    let positionId = $state(appState.selectedOrganization?.positions[0].id ?? null);
+    let positionId = $state(
+      (appState.selectedOrganization && appState.selectedOrganization.positions.length > 0)
+      ? appState.selectedOrganization.positions[0].id
+      : null
+    );
     function handleAdd() {
       if (!employeeName.trim()) return;
       onAdd(employeeName.trim(), positionId);
@@ -38,7 +42,7 @@
 				<DropdownSelector
 				    items={appState.selectedOrganization?.positions ?? []}
 					selectedId={positionId}
-					onSelect={(id) => {}}
+					onSelect={id => positionId = id}
 					placeholder="Select a position"
 				/>
 			</Field.Field>
@@ -47,7 +51,7 @@
 			<Dialog.Close type="button" class={buttonVariants({ variant: "outline" })}>
 				Cancel
 			</Dialog.Close>
-			<Button onclick={handleAdd} disabled={employeeName === ""}>Add</Button>
+			<Button onclick={handleAdd} disabled={!employeeName.trim() || !positionId}>Add</Button>
 		</Dialog.Footer>
 	</Dialog.Content>
 </Dialog.Root>

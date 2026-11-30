@@ -39,7 +39,9 @@
     appState.save().then(() => {
       appState.closeDialogOpen = false;
       getCurrentWindow().destroy();
-    });
+    }).catch(e => {
+      console.log(e);
+    })
   }
 
   function onDiscardClick() {
