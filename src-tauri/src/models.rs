@@ -64,12 +64,21 @@ pub struct RosterTemplate {
 pub struct Roster {
     pub id: Uuid,
     pub name: String,
-    pub template_id: Uuid,
+    pub position_id: Uuid,
+    // pub template_id: Uuid,
     pub start: NaiveDate,
     pub end: NaiveDate,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
+    pub assignments: Vec<Assignment>,
     // TODO
     // plan_status
     // context_assignments
+}
+
+#[derive(Debug, serde::Serialize, serde::Deserialize, specta::Type)]
+pub struct Assignment {
+    pub date: NaiveDate,
+    pub shift_id: Uuid,
+    pub employee_ids: Vec<Uuid>,
 }

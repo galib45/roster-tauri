@@ -1,4 +1,4 @@
-import type { Employee, Organization, Position, Shift } from "./bindings";
+import type { Employee, Organization, Position, Roster, Shift } from "./bindings";
 
 export function newOrganization(name: string): Organization {
   return {
@@ -53,3 +53,17 @@ export function newShift(name: string, start: string, end: string): Shift {
     duration: getDuration(start, end)
   }
 };
+
+export function newRoster(name: string, position_id: string, start: string, end: string): Roster {
+  let now = new Date();
+  return {
+  	id: crypto.randomUUID(),
+  	name,
+  	position_id,
+  	start,
+  	end,
+  	created_at: now.toISOString(),
+  	updated_at: now.toISOString(),
+  	assignments: [],
+  };
+}

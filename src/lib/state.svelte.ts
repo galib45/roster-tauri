@@ -40,7 +40,9 @@ export class AppState {
   async save() {
     if (this.project) {
       try {
-        await commands.saveProject(this.project);
+        const project = $state.snapshot(this.project);
+        console.log(JSON.stringify(project));
+        await commands.saveProject(project);
         this.isDirty = false;
       } catch (e) {
         this.error = String(e);

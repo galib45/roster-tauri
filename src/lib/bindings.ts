@@ -10,6 +10,12 @@ export const commands = {
 };
 
 /* Types */
+export type Assignment = {
+	date: string,
+	shift_id: string,
+	employee_ids: string[],
+};
+
 export type Employee = {
 	id: string,
 	name: string,
@@ -38,11 +44,12 @@ export type Project = {
 export type Roster = {
 	id: string,
 	name: string,
-	template_id: string,
+	position_id: string,
 	start: string,
 	end: string,
 	created_at: string,
 	updated_at: string,
+	assignments: Assignment[],
 };
 
 export type RosterTemplate = {
