@@ -11,7 +11,7 @@
     let { open = $bindable(false), onAdd } = $props();
     let appState = getAppState();
     let employeeName = $state("");
-    let positionId = $state(
+    let positionId = $derived(
       (appState.selectedOrganization && appState.selectedOrganization.positions.length > 0)
       ? appState.selectedOrganization.positions[0].id
       : null
@@ -27,7 +27,7 @@
 <Dialog.Root bind:open>
 	<Dialog.Content class="sm:max-w-sm">
 		<Dialog.Header>
-			<Dialog.Title>New Position</Dialog.Title>
+			<Dialog.Title>New Employee</Dialog.Title>
 			<Dialog.Description>
 				Create a new employee and add it to the organization.
 			</Dialog.Description>

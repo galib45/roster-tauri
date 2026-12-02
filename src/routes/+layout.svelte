@@ -37,8 +37,10 @@
 
   function onSaveClick() {
     appState.save().then(() => {
-      appState.closeDialogOpen = false;
-      getCurrentWindow().destroy();
+      if (appState.savingError == null) {
+        appState.closeDialogOpen = false;
+        getCurrentWindow().destroy();
+      }
     }).catch(e => {
       console.log(e);
     })
@@ -59,10 +61,15 @@
     <!-- <Sidebar.Trigger class="fixed left-(--sidebar-width) top-0 z-50 rounded-r-md border border-l-0 bg-background/90 shadow-md backdrop-blur-md" /> -->
     {#if appState.loading}
         <p>Loading project...</p>
-    {:else if appState.error}
+    {:else if appState.loadingError}
         <div class="text-center w-full space-y-2">
-            <p class="text-destructive">{appState.error}</p>
+            <p class="text-destructive">Error loading the project: {appState.loadingError}</p>
             <Button onclick={appState.load}>Retry</Button>
+        </div>
+    {:else if appState.savingError}
+        <div class="text-center w-full space-y-2">
+            <p class="text-destructive">Error saving the project: {appState.savingError}</p>
+            <Button onclick={appState.save}>Retry</Button>
         </div>
     {:else}
         <div class="min-h-0 flex-1 overflow-x-hidden overflow-y-auto">

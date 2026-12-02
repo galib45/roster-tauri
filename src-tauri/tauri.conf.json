@@ -14,11 +14,14 @@
       {
         "title": "roster-tauri",
         "width": 1200,
-        "height": 800
+        "height": 800,
+        "url": "/organizations"
       }
     ],
     "security": {
-      "csp": null
+      "csp": {
+         "default-src": "'self'"
+      }
     }
   },
   "bundle": {

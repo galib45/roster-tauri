@@ -10,7 +10,7 @@
     import type { DateRange } from "bits-ui";
 
     let appState = getAppState();
-    let rosterId = page.params.rosterId;
+    let rosterId = $derived(page.params.rosterId);
     let roster = $derived(appState.selectedOrganization?.rosters.find(roster => roster.id === rosterId))
 
     let dateRange = $derived.by(() => {
@@ -37,7 +37,7 @@
     }
 
     let shifts = $derived(appState.selectedOrganization ? appState.selectedOrganization?.shifts ?? [] : [])
-    let employees = $derived(appState.selectedOrganization ? appState.selectedOrganization?.employees ?? [] : [])
+    let employees = $derived(appState.selectedOrganization ? appState.selectedOrganization?.employees.filter(emp => emp.position_id === roster?.position_id) ?? [] : [])
     const employeeOptions = $derived(employees.map((employee) => ({
         label: employee.name,
         value: employee.id,
@@ -112,11 +112,11 @@
                 })}
             </div>
         </div>
-        <div>
+        <!-- <div>
             <Button onclick={() => {}}>
                 Save roster
             </Button>
-        </div>
+        </div> -->
     </div>
     {/if}
     {#if dates.length > 0}
@@ -198,7 +198,9 @@
                                 <Table.Head>Employee</Table.Head>
 
                                 {#each shifts as shift (shift.id)}
-                                    <Table.Head class="text-center px-2 py-2">{@html shift.name.split(' ').join('<br>')}</Table.Head>
+                                    <Table.Head class="text-center px-2 py-2">
+                                        {#each shift.name.split(' ') as word}<span class="block">{word}</span>{/each}
+                                    </Table.Head>
                                 {/each}
 
                                 <Table.Head class="text-right px-2 py-2">

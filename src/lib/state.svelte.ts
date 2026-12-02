@@ -5,7 +5,8 @@ import { createContext } from "svelte";
 export class AppState {
   loading = $state(false);
   saving = $state(false);
-  error = $state<string | null>(null);
+  loadingError = $state<string | null>(null);
+  savingError = $state<string | null>(null);
   isDirty = $state(false);
   closeDialogOpen = $state(false);
 
@@ -23,29 +24,32 @@ export class AppState {
 
   async load() {
     this.loading = true;
-    this.error = null;
+    this.loadingError = null;
 
     try {
       const loadedProject = await commands.loadProject();
       this.project = loadedProject;
-
       this.selectedOrganizationId = loadedProject.organizations?.[0]?.id ?? null;
+      this.loadingError = null;
+      this.isDirty = false;
     } catch (e) {
-      this.error = String(e);
+      this.loadingError = String(e);
     } finally {
       this.loading = false;
     }
   }
 
   async save() {
+    this.saving = true;
+    this.savingError = null;
     if (this.project) {
       try {
         const project = $state.snapshot(this.project);
-        console.log(JSON.stringify(project));
         await commands.saveProject(project);
+        this.savingError = null;
         this.isDirty = false;
       } catch (e) {
-        this.error = String(e);
+        this.savingError = String(e);
       } finally {
         this.saving = false;
       }

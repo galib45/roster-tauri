@@ -7,7 +7,6 @@
     import * as Field from "$lib/components/ui/field";
     import Input from "$lib/components/ui/input/input.svelte";
     import Label from "$lib/components/ui/label/label.svelte";
-    import { newRoster } from "$lib/factory";
     import { getAppState } from "$lib/state.svelte";
     import type { DateRange } from "bits-ui";
 
@@ -15,7 +14,7 @@
     let appState = getAppState();
 
     let rosterName = $state("");
-    let positionId = $state(
+    let positionId = $derived(
       (appState.selectedOrganization && appState.selectedOrganization.positions.length > 0)
       ? appState.selectedOrganization.positions[0].id
       : null
@@ -24,7 +23,7 @@
 
     function handleAdd() {
       if (!rosterName.trim() || !positionId || !dateRange || !dateRange.start || !dateRange.end) return;
-      onAdd(rosterName, positionId, dateRange?.start?.toString(), dateRange?.end?.toString());
+      onAdd(rosterName.trim(), positionId, dateRange?.start?.toString(), dateRange?.end?.toString());
       rosterName = ""; dateRange = undefined;
       open = false;
     }
